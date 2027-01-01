@@ -31,19 +31,15 @@ int main() {
 			*iter = value;
 	}
 	int lisSize = lis.size(), pos = lisSize - 1;
-	vector<int> answer;
 	vector<bool> checked(n, false);
 	for (int i = n - 1; i >= 0; i--)
 	{
 		if (position[i] == pos)
 		{
-			answer.push_back(electrics[i].first);
-			pos--;
 			checked[i] = true;
+			pos--;
 		}
 	}
-	reverse(answer.begin(), answer.end());
-
 	cout << n - lisSize << "\n";
 	for (int i = 0; i < n; i++)
 	{
